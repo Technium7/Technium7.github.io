@@ -57,14 +57,16 @@
         <h3 class="project-group-title">Robotics</h3>
         <div class="projects-stack">
         <article class="project-card">
-          <h4>Compressed-Memory Retrieval for VLA Steering</h4>
+          <h4>Episodic Memory for VLA Steering</h4>
           <p>
-            Designed a retrieval method that compresses a frozen SmolVLA vision-language model’s
-            960-dimensional output (1.3 KB) into 64-dimensional keys (128 bytes). The compressor
-            is trained with a soft dynamic time-warping contrastive loss based on action similarity.
-            On 10 held-out tasks, with a 58.1% baseline success rate, the method achieved gains of 6.2% 
-            with 10 expert demonstrations and 12% after continual learning on 100 autonomously collected 
-            trajectories initialized from those demonstrations.
+            Designed an episodic memory system for a frozen SmolVLA policy that retrieves successful
+            action sequences with 8-dimensional PCA keys and steers flow-matching inference. With 50 expert
+            demonstrations per task, mean success rose from 46.3% to 57.3% across the 35 hardest Meta-World
+            tasks. The policy can add successful autonomous rollouts to memory without changing its weights:
+            on 10 tasks excluded from the PCA fit, held-out success rose from 54.9% to 69.5% after 10 expert
+            demonstrations and 100 autonomous successes per task. A four-step memory-guided policy reached
+            71.7% success at 62.3 ms median planning latency, compared with 59.0% at 113.6 ms for the
+            ten-step unsteered baseline. Manuscript in preparation.
           </p>
         </article>
 
